@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF7EE">
+  <title>Dewly — Garden in a can.</title>
+  <meta name="description" content="Sparkling water with real botanicals. About £1 a can. Reserve a pre-launch case.">
+  <meta property="og:title" content="Dewly — Garden in a can.">
+  <meta property="og:description" content="Sparkling water with real botanicals. About £1 a can. Reserve a case.">
+  <meta property="og:image" content="https://dewly.co.uk/og-image.png">
+  <meta property="og:url" content="https://dewly.co.uk/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F4C9AE'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%232D3A2D'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <script defer data-domain="dewly.co.uk" src="https://plausible.io/js/script.js"></script>
+  <style>
+    :root {
+      --sage: #9CAF88;
+      --sage-deep: #6E8362;
+      --sage-darker: #4F5F45;
+      --sage-light: #D9E2CD;
+      --sage-mist: #ECF1E5;
+      --peach: #F4C9AE;
+      --peach-deep: #E29F77;
+      --peach-light: #FCE7D6;
+      --cream: #FBF7EE;
+      --cream-warm: #F6EFDF;
+      --ink: #2D3A2D;
+      --ink-soft: #5A6857;
+      --ink-faint: #8A9485;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      padding-bottom: 90px;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(244, 201, 174, 0.34), transparent 26rem),
+        var(--cream);
+      color: var(--ink);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 17px;
+      font-optical-sizing: auto;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(100%, 600px);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid transparent;
+      background: rgba(251, 247, 238, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 180ms ease;
+    }
+
+    .site-header.is-scrolled {
+      border-bottom-color: var(--sage-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 62px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: baseline;
+      min-height: 48px;
+      text-decoration: none;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .logo span {
+      color: var(--peach-deep);
+    }
+
+    .header-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 4px;
+      color: var(--ink-soft);
+      font-size: 15px;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 36px 0 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      margin-bottom: 22px;
+      border-radius: 999px;
+      background: var(--sage-mist);
+      color: var(--sage-darker);
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      max-width: 8ch;
+      margin: 0 auto 16px;
+      font-size: clamp(48px, 14vw, 76px);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+    }
+
+    .hero-sub {
+      max-width: 370px;
+      margin: 0 auto 28px;
+      color: var(--ink-soft);
+      font-size: clamp(17px, 4.4vw, 19px);
+    }
+
+    .hero-sub em {
+      color: var(--sage-darker);
+      font-style: italic;
+    }
+
+    .hero-visual {
+      max-width: 324px;
+      margin: 0 auto 28px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--ink);
+      box-shadow: 0 18px 38px -24px rgba(45, 58, 45, 0.72);
+      color: var(--cream);
+      cursor: pointer;
+      font: 600 17px/1 "Fraunces", Georgia, serif;
+      padding: 17px 30px;
+      text-decoration: none;
+      transition: transform 150ms ease, box-shadow 180ms ease, background-color 180ms ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .btn:hover {
+      background: var(--sage-darker);
+      box-shadow: 0 22px 46px -24px rgba(45, 58, 45, 0.8);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:focus-visible,
+    .header-link:focus-visible,
+    .logo:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--peach-deep);
+      outline-offset: 3px;
+    }
+
+    .proof {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 22px 0;
+    }
+
+    .proof-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .proof-value {
+      display: block;
+      color: var(--peach);
+      font-size: clamp(25px, 7vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .proof-label {
+      display: block;
+      margin-top: 7px;
+      color: rgba(251, 247, 238, 0.72);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 12px;
+      background: transparent;
+      padding: 0;
+    }
+
+    .section-title {
+      margin: 0 auto 30px;
+      font-size: clamp(29px, 8vw, 40px);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .section-title em {
+      color: var(--sage-deep);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .flavours {
+      display: grid;
+      gap: 16px;
+    }
+
+    .flavour-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 20px 60px -34px rgba(45, 58, 45, 0.28);
+    }
+
+    .flavour-card.peach {
+      background: var(--peach-light);
+    }
+
+    .flavour-card.lemon {
+      background: #F1EAC9;
+    }
+
+    .flavour-art {
+      width: 88px;
+      flex: 0 0 88px;
+    }
+
+    .flavour-name {
+      margin-bottom: 4px;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .flavour-line {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .price-section {
+      padding-top: 6px;
+    }
+
+    .price-card {
+      position: relative;
+      overflow: hidden;
+      border: 1.5px solid var(--sage);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent), var(--cream);
+      box-shadow: 0 20px 60px -30px rgba(45, 58, 45, 0.25);
+      padding: 34px 24px 28px;
+      text-align: center;
+    }
+
+    .price-flag {
+      display: inline-flex;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      background: var(--peach-deep);
+      color: var(--ink);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .price-name {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .price-sub {
+      margin-top: 5px;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+
+    .price {
+      margin-top: 18px;
+      font-size: 58px;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .price-vs {
+      margin: 8px 0 20px;
+      color: var(--ink-faint);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .price-vs s {
+      opacity: 0.7;
+    }
+
+    .price-list {
+      display: grid;
+      gap: 10px;
+      max-width: 286px;
+      margin: 0 auto 26px;
+      list-style: none;
+      text-align: left;
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+
+    .price-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-radius: 50%;
+      background: var(--sage);
+    }
+
+    .reserve {
+      background:
+        radial-gradient(circle at 16% 12%, rgba(251, 247, 238, 0.58), transparent 15rem),
+        var(--peach-light);
+      padding: 56px 0 64px;
+    }
+
+    .reserve .eyebrow {
+      color: var(--sage-darker);
+    }
+
+    .form-card {
+      border-radius: 24px;
+      background: var(--cream);
+      box-shadow: 0 20px 60px -30px rgba(45, 58, 45, 0.25);
+      padding: 24px 22px;
+    }
+
+    .form-row {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 52px;
+      border: 1.5px solid var(--sage-light);
+      border-radius: 14px;
+      background-color: var(--cream);
+      color: var(--ink);
+      font: 400 16px/1.2 "Fraunces", Georgia, serif;
+      padding: 14px;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%235A6857' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 42px;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--sage-deep);
+      box-shadow: 0 0 0 4px rgba(156, 175, 136, 0.18);
+      outline: none;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 3px;
+    }
+
+    .fineprint {
+      margin-top: 13px;
+      color: var(--ink-faint);
+      font-size: 12.5px;
+      font-style: italic;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .form-success {
+      display: none;
+      padding: 30px 12px;
+      text-align: center;
+    }
+
+    .form-success.is-visible {
+      display: block;
+    }
+
+    .success-mark {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 15px;
+      border-radius: 50%;
+      background: var(--sage-mist);
+      color: var(--sage-darker);
+      place-items: center;
+    }
+
+    .form-success h3 {
+      margin-bottom: 8px;
+      color: var(--sage-darker);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .form-success p {
+      max-width: 270px;
+      margin: 0 auto;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+
+    footer {
+      background: var(--cream);
+      color: var(--ink-faint);
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 32px 0 28px;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    .footer-tag {
+      margin-bottom: 7px;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .sticky-cta {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--sage-light);
+      background: rgba(251, 247, 238, 0.95);
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transform: translateY(110%);
+      transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sticky-cta.is-visible {
+      transform: translateY(0);
+    }
+
+    .sticky-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .sticky-name {
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .sticky-price {
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.25;
+    }
+
+    .sticky-cta .btn {
+      min-height: 48px;
+      flex: 0 0 auto;
+      padding: 14px 22px;
+      font-size: 15px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 520ms ease, transform 520ms ease;
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 600px) {
+      .hero {
+        padding-top: 48px;
+      }
+
+      .flavours {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flavour-card {
+        flex-direction: column;
+        min-height: 232px;
+        text-align: center;
+      }
+
+      .flavour-art {
+        width: 110px;
+        flex-basis: 110px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .sticky-cta {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.001ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="logo" href="#" aria-label="Dewly home">Dewly<span>.</span></a>
+      <a class="header-link" href="#reserve">Reserve →</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Pre-launch · Reserving cases</p>
+        <h1>Garden in a can.</h1>
+        <p class="hero-sub">Sparkling water with real botanicals. <em>About £1 a can.</em></p>
+        <div class="hero-visual">
+          <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heroArtTitle">
+            <title id="heroArtTitle">Two illustrated Dewly cans on a garden table</title>
+            <circle cx="260" cy="40" r="38" fill="#FCE7D6" opacity="0.55"/>
+            <ellipse cx="160" cy="200" rx="160" ry="14" fill="#D9C4A4" opacity="0.45"/>
+            <g transform="translate(80,30)">
+              <ellipse cx="40" cy="172" rx="36" ry="5" fill="#2D3A2D" opacity="0.16"/>
+              <rect x="6" y="8" width="68" height="166" rx="5" fill="#FBF7EE"/>
+              <ellipse cx="40" cy="8" rx="34" ry="5" fill="#E8DDC4"/>
+              <ellipse cx="40" cy="174" rx="34" ry="4" fill="#E8DDC4"/>
+              <ellipse cx="28" cy="78" rx="18" ry="16" fill="#F4C9AE" opacity="0.85"/>
+              <ellipse cx="26" cy="76" rx="11" ry="9" fill="#E29F77" opacity="0.5"/>
+              <ellipse cx="50" cy="98" rx="11" ry="9" fill="#F4C9AE" opacity="0.6"/>
+              <path d="M46 56Q60 48 65 60Q60 68 46 56" fill="#9CAF88" opacity="0.85"/>
+              <path d="M18 110Q10 102 12 116Q20 124 18 110" fill="#6E8362" opacity="0.85"/>
+              <path d="M54 130Q66 126 66 138Q58 142 54 130" fill="#9CAF88" opacity="0.8"/>
+              <text x="40" y="46" text-anchor="middle" font-family="Fraunces, serif" font-weight="600" font-size="11" fill="#2D3A2D">Dewly</text>
+              <text x="40" y="156" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="6" fill="#5A6857">Peach &amp; Basil</text>
+            </g>
+            <g transform="translate(170,42)">
+              <ellipse cx="40" cy="160" rx="36" ry="5" fill="#2D3A2D" opacity="0.16"/>
+              <rect x="6" y="8" width="68" height="154" rx="5" fill="#FBF7EE"/>
+              <ellipse cx="40" cy="8" rx="34" ry="5" fill="#E8DDC4"/>
+              <ellipse cx="40" cy="162" rx="34" ry="4" fill="#E8DDC4"/>
+              <ellipse cx="28" cy="78" rx="17" ry="15" fill="#F1EAC9" opacity="0.9"/>
+              <ellipse cx="30" cy="80" rx="9" ry="7" fill="#E8D580" opacity="0.5"/>
+              <ellipse cx="50" cy="98" rx="11" ry="9" fill="#F1EAC9" opacity="0.7"/>
+              <path d="M46 56Q62 50 64 62Q54 68 46 56" fill="#9CAF88" opacity="0.85"/>
+              <path d="M18 110Q10 104 14 118Q22 122 18 110" fill="#6E8362" opacity="0.85"/>
+              <path d="M50 130Q64 128 64 140Q54 144 50 130" fill="#9CAF88" opacity="0.8"/>
+              <text x="40" y="46" text-anchor="middle" font-family="Fraunces, serif" font-weight="600" font-size="11" fill="#2D3A2D">Dewly</text>
+              <text x="40" y="148" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="6" fill="#5A6857">Lemon &amp; Mint</text>
+            </g>
+          </svg>
+        </div>
+        <a class="btn" href="#reserve">Reserve my case →</a>
+      </div>
+    </section>
+
+    <section class="proof" aria-label="Product proof points">
+      <div class="wrap proof-inner">
+        <p><span class="proof-value">0</span><span class="proof-label">Calories</span></p>
+        <p><span class="proof-value">0</span><span class="proof-label">Sugar</span></p>
+        <p><span class="proof-value">£1</span><span class="proof-label">A can</span></p>
+        <p><span class="proof-value">🇬🇧</span><span class="proof-label">Made in UK</span></p>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-labelledby="flavours-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Two flavours</p>
+          <h2 class="section-title" id="flavours-title">Made with stuff <em>actually grown.</em></h2>
+        </div>
+        <div class="flavours">
+          <article class="flavour-card peach">
+            <div class="flavour-art" aria-hidden="true">
+              <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="55" cy="58" rx="32" ry="29" fill="#F4C9AE" opacity="0.85"/>
+                <ellipse cx="52" cy="55" rx="20" ry="17" fill="#E29F77" opacity="0.5"/>
+                <path d="M72 25Q92 18 96 38Q82 46 72 25" fill="#9CAF88"/>
+                <path d="M14 32Q32 25 38 44Q22 50 14 32" fill="#6E8362"/>
+                <path d="M78 80Q96 78 98 92Q84 96 78 80" fill="#9CAF88" opacity="0.85"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="flavour-name">Peach &amp; Sweet Basil</h3>
+              <p class="flavour-line">Sunday morning, in a can.</p>
+            </div>
+          </article>
+          <article class="flavour-card lemon">
+            <div class="flavour-art" aria-hidden="true">
+              <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="55" cy="58" rx="30" ry="27" fill="#F1EAC9" opacity="0.9"/>
+                <ellipse cx="55" cy="58" rx="18" ry="16" fill="#E8D580" opacity="0.5"/>
+                <path d="M72 25Q94 18 98 36Q82 44 72 25" fill="#9CAF88"/>
+                <path d="M12 32Q32 24 38 42Q22 50 12 32" fill="#6E8362"/>
+                <path d="M80 80Q96 76 100 92Q84 96 80 80" fill="#9CAF88" opacity="0.85"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="flavour-name">Lemon &amp; Wild Mint</h3>
+              <p class="flavour-line">For the bit between meetings.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section price-section reveal" aria-labelledby="price-title">
+      <div class="wrap">
+        <article class="price-card">
+          <p class="price-flag">Launch pack</p>
+          <h2 class="price-name" id="price-title">The Fridge Filler</h2>
+          <p class="price-sub">12 cans · 6 of each</p>
+          <p class="price">£11.99</p>
+          <p class="price-vs"><s>£24 at boutique prices</s> · about £1 a can</p>
+          <ul class="price-list">
+            <li>Free UK delivery</li>
+            <li>No sugar, no sweeteners</li>
+            <li>Recyclable aluminium</li>
+            <li>Notes from the Allotment card</li>
+          </ul>
+          <a class="btn" href="#reserve">Reserve my case →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Reserve a case</p>
+          <h2 class="section-title" id="reserve-title">No payment. <em>Just an email.</em></h2>
+        </div>
+        <div class="form-card">
+          <form id="reserveForm" name="reserve" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/" novalidate>
+            <input type="hidden" name="form-name" value="reserve">
+            <input type="hidden" name="utm_source" id="utm_source">
+            <input type="hidden" name="utm_medium" id="utm_medium">
+            <input type="hidden" name="utm_campaign" id="utm_campaign">
+            <input type="hidden" name="timestamp" id="timestamp">
+            <p hidden>
+              <label>Don’t fill this out: <input name="bot-field"></label>
+            </p>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="basil@example.co.uk" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="form-row">
+              <label for="flavour">Favourite flavour (optional)</label>
+              <select id="flavour" name="flavour">
+                <option value="">Pick one</option>
+                <option value="Peach & Sweet Basil">Peach &amp; Sweet Basil</option>
+                <option value="Lemon & Wild Mint">Lemon &amp; Wild Mint</option>
+                <option value="Honestly, both">Honestly, both</option>
+              </select>
+            </div>
+            <button class="btn form-submit" type="submit">Reserve my case →</button>
+            <p class="fineprint">First to know when cans ship · 15% off your first case · We don't blather.</p>
+          </form>
+          <div class="form-success" id="formSuccess" tabindex="-1" role="status" aria-live="polite">
+            <div class="success-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12.5l4.1 4L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>You're on the list.</h3>
+            <p>We'll write the moment cans roll. Talk soon.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="footer-tag">A daily botanical. Made in Britain.</p>
+      <p>© 2026 Dewly · <a href="mailto:hello@dewly.co.uk">hello@dewly.co.uk</a></p>
+    </div>
+  </footer>
+
+  <aside class="sticky-cta" id="stickyCta" aria-label="Reserve The Fridge Filler">
+    <div class="sticky-copy">
+      <p class="sticky-name">The Fridge Filler · 12 cans</p>
+      <p class="sticky-price">£11.99 · about £1 a can</p>
+    </div>
+    <a class="btn" href="#reserve">Reserve →</a>
+  </aside>
+
+  <script>
+    const header = document.getElementById("siteHeader");
+    const stickyCta = document.getElementById("stickyCta");
+    const reserve = document.getElementById("reserve");
+    const form = document.getElementById("reserveForm");
+    const success = document.getElementById("formSuccess");
+
+    const utmParams = new URLSearchParams(window.location.search);
+    ["utm_source", "utm_medium", "utm_campaign"].forEach((key) => {
+      const field = document.getElementById(key);
+      if (field) field.value = utmParams.get(key) || "";
+    });
+
+    function updateChrome() {
+      const y = window.scrollY;
+      const reserveTop = reserve.getBoundingClientRect().top;
+      const showSticky = y > window.innerHeight * 0.8 && reserveTop > window.innerHeight * 0.62;
+
+      header.classList.toggle("is-scrolled", y > 8);
+      stickyCta.classList.toggle("is-visible", showSticky);
+    }
+
+    window.addEventListener("scroll", updateChrome, { passive: true });
+    window.addEventListener("resize", updateChrome);
+    updateChrome();
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+    } else {
+      document.querySelectorAll(".reveal").forEach((item) => item.classList.add("is-in"));
+    }
+
+    function encodeFormData(formData) {
+      return new URLSearchParams(formData).toString();
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      document.getElementById("timestamp").value = new Date().toISOString();
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: encodeFormData(new FormData(form)),
+        });
+        if (!response.ok) throw new Error("Reservation form submission failed.");
+
+        if (window.plausible) {
+          window.plausible("reserve_submit");
+        }
+
+        form.hidden = true;
+        success.classList.add("is-visible");
+        success.focus({ preventScroll: true });
+        stickyCta.classList.remove("is-visible");
+      } catch (error) {
+        form.submit();
+      }
+    });
+  </script>
+</body>
+</html>
